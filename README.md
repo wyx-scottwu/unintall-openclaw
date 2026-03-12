@@ -35,20 +35,54 @@ chmod +x uninstall-openclaw.sh
 - Git Bash / WSL: `bash uninstall-openclaw.sh`
 - PowerShell: 参考 `skill/SKILL.md` 中的 PowerShell 命令
 
-### 方式 2：通过 Claude Skill
+### 方式 2：通过 Claude Code Skill
 
-1. **安装 Skill**：
-   ```bash
-   cp -r skill ~/.claude/skills/uninstall-openclaw
-   ```
+#### 安装 Skill
 
-2. **使用**：
-   在 Claude 对话中说：
-   - "卸载 openclaw"
-   - "删除 openclaw"
-   - "uninstall openclaw"
+**方法 A：从 GitHub 一键安装（推荐）**
 
-   Claude 会自动执行卸载流程。
+```bash
+git clone https://github.com/wyx-scottwu/unintall-openclaw.git
+cp -r unintall-openclaw/skill ~/.claude/skills/uninstall-openclaw
+```
+
+**方法 B：手动复制**
+
+如果你已经有了本项目的文件：
+```bash
+cp -r skill ~/.claude/skills/uninstall-openclaw
+```
+
+**方法 C：仅安装 SKILL.md**
+
+```bash
+mkdir -p ~/.claude/skills/uninstall-openclaw
+curl -o ~/.claude/skills/uninstall-openclaw/SKILL.md \
+  https://raw.githubusercontent.com/wyx-scottwu/unintall-openclaw/main/skill/SKILL.md
+```
+
+#### 验证安装
+
+```bash
+ls ~/.claude/skills/uninstall-openclaw/
+# 应该看到: SKILL.md
+```
+
+#### 使用
+
+安装完成后，在 Claude Code 对话中说：
+- "卸载 openclaw"
+- "删除 openclaw"
+- "remove openclaw"
+- "uninstall openclaw"
+
+Claude 会自动检测你的系统并执行对应的卸载流程。
+
+#### 卸载 Skill
+
+```bash
+rm -rf ~/.claude/skills/uninstall-openclaw
+```
 
 ## 🔧 卸载内容
 
@@ -85,3 +119,4 @@ chmod +x uninstall-openclaw.sh
 
 **版本**: 0.1.0
 **更新**: 2026-03-12
+**仓库**: [github.com/wyx-scottwu/unintall-openclaw](https://github.com/wyx-scottwu/unintall-openclaw)
