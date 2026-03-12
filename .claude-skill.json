@@ -1,0 +1,9 @@
+{
+  "name": "uninstall-openclaw",
+  "version": "0.1.0",
+  "description": "彻底卸载 OpenClaw，包括服务、数据目录和 CLI 程序。支持 macOS、Linux、Windows、Unix 等主流系统。",
+  "author": "wyx-scottwu",
+  "repository": "https://github.com/wyx-scottwu/unintall-openclaw",
+  "keywords": ["openclaw", "uninstall", "cleanup", "cross-platform"],
+  "install": "cp -r skill ~/.claude/skills/uninstall-openclaw"
+}
